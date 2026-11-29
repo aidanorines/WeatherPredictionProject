@@ -1,0 +1,10 @@
+,random forest over damped anomaly,random forest over damped anomaly,random forest over damped anomaly,gradient boosting over damped anomaly,gradient boosting over damped anomaly,gradient boosting over damped anomaly,gradient boosting over random forest,gradient boosting over random forest,gradient boosting over random forest,PCA over no PCA,PCA over no PCA,PCA over no PCA
+,MAE gain (°C),95% low,95% high,MAE gain (°C),95% low,95% high,MAE gain (°C),95% low,95% high,MAE gain (°C),95% low,95% high
+lead time,,,,,,,,,,,,
+1,0.394,0.333,0.454,0.479,0.408,0.553,0.085,0.059,0.11,0.011,-0.002,0.024
+2,0.211,0.152,0.275,0.377,0.286,0.472,0.166,0.111,0.222,0.027,0.003,0.051
+3,0.145,0.087,0.206,0.294,0.198,0.386,0.149,0.089,0.213,0.019,-0.002,0.042
+4,0.107,0.038,0.176,0.267,0.169,0.357,0.159,0.093,0.229,0.016,-0.007,0.039
+5,0.067,-0.007,0.139,0.24,0.149,0.331,0.173,0.104,0.245,0.011,-0.019,0.043
+6,0.064,-0.005,0.138,0.208,0.113,0.303,0.144,0.082,0.212,0.005,-0.017,0.027
+7,0.054,-0.013,0.125,0.186,0.092,0.283,0.132,0.068,0.201,-0.001,-0.021,0.019

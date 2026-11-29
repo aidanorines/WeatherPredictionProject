@@ -76,6 +76,8 @@ forecasts = simple_forecasts(data, rows)  # persistence, climatology, damped ano
 score(rows, forecasts["damped anomaly"])  # the simple forecast to beat
 ```
 
+The models' shared inputs come from `features.py`: `build_features(data, climatology(data))` returns 28 features per row, built only from data through that row's day.
+
 * Notebooks need `ipykernel`. VS Code offers to install it the first time a cell runs.
 * Restart the kernel after editing a shared script, or the notebook keeps the old version.
 * Import the scripts this way, not as `data_scripts.prepare_data`, because they import each other by bare name.
@@ -83,13 +85,13 @@ score(rows, forecasts["damped anomaly"])  # the simple forecast to beat
 ## Folders
 
 * `ProjectProposal/`: the project proposal, as Markdown and PDF
-* `data_scripts/`: scripts that download, clean and score the data, and check the date alignment
-* `notebooks/`: `simple_forecasts.ipynb` scores the simple forecasts on the validation years; `random_forest.ipynb` and `gradient_boosting.ipynb` train and score the two models, `random_forest_results/` holds the random forest's tables and charts, and `gradient_boosting_results/` holds the gradient boosting tuning table
+* `ProjectProgress/`: the progress report, as a notebook and PDF
+* `data_scripts/`: scripts that download, clean and score the data, check the date alignment, and build the model features (`features.py`)
+* `notebooks/`:
+  * `simple_forecasts.ipynb` scores the simple forecasts on the validation years
+  * `random_forest.ipynb` and `gradient_boosting.ipynb` tune and score the two models on the validation years; their tables and charts are in `random_forest_results/` and `gradient_boosting_results/`
+  * `test_results.ipynb` scores every method once on the test years with the frozen settings; its tables and chart are in `test_results/`
 
 ## Branches
 
-* `main`: working code that both of us use
-* `project-setup`: data cleaning, scoring, and repo setup
-* `random-forest` and `gradient-boosting`: one branch per model, created from `main` after setup is merged
-
-Merge into `main` when a piece works.
+`main` holds working code that both of us use. Each piece of work gets its own branch from `main`, and is squash-merged back into `main` when it works.
