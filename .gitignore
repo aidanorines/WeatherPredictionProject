@@ -10,3 +10,6 @@ __pycache__/
 
 # Local virtual environment
 .venv/
+
+# Random forest validation predictions (16 MB), rebuilt by random_forest.ipynb
+notebooks/random_forest_results/validation_predictions.npy
