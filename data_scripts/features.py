@@ -4,20 +4,22 @@
     from scoring import climatology
     X = build_features(data, climatology(data))  # one row per row of `data`
 
-These are the random forest notebook's features minus the day of year. random_forest.ipynb
-keeps its own copy of this code, plus the day of year.
+Both model notebooks and the test notebook use these, so the random forest and gradient boosting see
+identical inputs.
 """
 import numpy as np
 import pandas as pd
 
 from prepare_data import STATIONS
 
-NEIGHBOURS = ["nbr5_anom", "west_anom", "north_anom"]  # the meso tier
+# Added after the progress-report feedback: cold fronts often enter Texas from the northwest.
+DIRECTION = ["northwest_anom", "north_gradient", "west_gradient", "northwest_gradient"]
+NEIGHBOURS = ["nbr5_anom", "west_anom", "north_anom"] + DIRECTION  # the meso tier
 STATEWIDE = ["state_anom", "state_anom_change1"]  # the macro tier
 
 
 def build_features(data, usual):
-    """The 28 features for every row of `data`, as float32. Missing inputs stay NaN."""
+    """The 32 features for every row of `data`, as float32. Missing inputs stay NaN."""
     stations = pd.read_csv(STATIONS).set_index("ID")
     clim_today = usual(data.STATION, data.DATE)
     anomaly = data.TMAX - clim_today
@@ -56,11 +58,14 @@ def build_features(data, usual):
     nearest[np.arange(len(dist))[:, None], np.argsort(dist, axis=1)[:, :5]] = 1
     west = ((lon[None, :] < lon[:, None] - 1) & (dist < 500)).astype(float)  # row: station, column: its neighbours
     north = ((lat[None, :] > lat[:, None] + 1) & (dist < 500)).astype(float)
+    northwest = ((lat[None, :] > lat[:, None] + 0.5) & (lon[None, :] < lon[:, None] - 0.5) & (dist < 500)).astype(float)
     values, seen = A.fillna(0).to_numpy(), A.notna().to_numpy().astype(float)
     rows_date, rows_station = A.index.get_indexer(data.DATE), A.columns.get_indexer(data.STATION)
     with np.errstate(invalid="ignore", divide="ignore"):  # no neighbour reported that day: NaN
-        for name, W in zip(NEIGHBOURS, [nearest, west, north]):
+        for name, W in zip(["nbr5_anom", "west_anom", "north_anom", "northwest_anom"], [nearest, west, north, northwest]):
             F[name] = ((values @ W.T) / (seen @ W.T))[rows_date, rows_station]
+    for side in ["north", "west", "northwest"]:  # the difference a front pushes across: that side minus the station
+        F[f"{side}_gradient"] = F[f"{side}_anom"] - F.anom
     state = A.mean(axis=1)
     F["state_anom"] = state.to_numpy()[rows_date]
     F["state_anom_change1"] = state.diff().to_numpy()[rows_date]
