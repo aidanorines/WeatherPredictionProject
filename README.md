@@ -76,7 +76,7 @@ forecasts = simple_forecasts(data, rows)  # persistence, climatology, damped ano
 score(rows, forecasts["damped anomaly"])  # the simple forecast to beat
 ```
 
-The models' shared inputs come from `features.py`: `build_features(data, climatology(data))` returns 28 features per row, built only from data through that row's day.
+The models' shared inputs come from `features.py`: `build_features(data, climatology(data))` returns 32 features per row, built only from data through that row's day.
 
 * Notebooks need `ipykernel`. VS Code offers to install it the first time a cell runs.
 * Restart the kernel after editing a shared script, or the notebook keeps the old version.
