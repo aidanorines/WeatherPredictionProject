@@ -1,0 +1,10 @@
+,gradient boosting over damped anomaly,gradient boosting over damped anomaly,gradient boosting over damped anomaly,gradient boosting over random forest,gradient boosting over random forest,gradient boosting over random forest,other stations (all features over micro only),other stations (all features over micro only),other stations (all features over micro only)
+,MAE gain (°C),95% low,95% high,MAE gain (°C),95% low,95% high,MAE gain (°C),95% low,95% high
+lead time,,,,,,,,,
+1,2.098,1.514,2.553,-0.108,-0.273,0.035,1.935,1.51,2.261
+2,0.378,-0.287,1.011,-0.692,-0.879,-0.503,1.035,0.487,1.485
+3,-0.559,-0.938,-0.146,-0.715,-0.817,-0.611,0.271,-0.106,0.671
+4,-0.897,-1.162,-0.655,-0.704,-0.828,-0.581,-0.186,-0.387,0.031
+5,-0.772,-1.128,-0.477,-0.669,-0.85,-0.507,-0.056,-0.199,0.1
+6,-0.819,-1.25,-0.472,-0.635,-0.789,-0.468,0.032,-0.194,0.27
+7,-0.859,-1.162,-0.592,-0.675,-0.761,-0.583,0.048,-0.112,0.224
